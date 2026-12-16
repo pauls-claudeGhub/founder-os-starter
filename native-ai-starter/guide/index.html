@@ -1,0 +1,341 @@
+<title>AI Marketing Agency</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo+Narrow:wght@600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;600&display=swap">
+<style>
+/* Layout: a field manual. One column, a numbered spine down the left of the journey, stamped gate badges. */
+:root{
+  --bg:#eef2f1; --panel:#ffffff; --ink:#15201c; --muted:#56635e; --line:#d3dbd8;
+  --accent:#0e6b5b; --accent-soft:#dcefea; --gate:#8a5a00; --gate-bg:#fbe9b8;
+  --term-bg:#101714; --term-fg:#cfe3dc; --term-dim:#6f8a80; --term-hi:#f2c230;
+  --display:"Archivo Narrow","Arial Narrow",system-ui,sans-serif;
+  --body:"IBM Plex Sans",system-ui,-apple-system,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#0f1513; --panel:#17201d; --ink:#e4ece9; --muted:#9aaba5; --line:#2b3733;
+  --accent:#5cc7b0; --accent-soft:#183a33; --gate:#f2c230; --gate-bg:#3a2f0e;
+  --term-bg:#080c0b; --term-fg:#cfe3dc; --term-dim:#6f8a80; --term-hi:#f2c230; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#0f1513; --panel:#17201d; --ink:#e4ece9; --muted:#9aaba5; --line:#2b3733;
+  --accent:#5cc7b0; --accent-soft:#183a33; --gate:#f2c230; --gate-bg:#3a2f0e;
+  --term-bg:#080c0b; --term-fg:#cfe3dc; --term-dim:#6f8a80; --term-hi:#f2c230; color-scheme:dark}
+*{box-sizing:border-box}
+body{background:var(--bg);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.6}
+.wrap{max-width:900px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:36px 72px;display:grid;gap:56px}
+h1,h2,h3{font-family:var(--display);margin:0;line-height:1.1;text-wrap:balance;letter-spacing:.01em}
+h1{font-size:clamp(40px,8vw,72px);text-transform:uppercase}
+h2{font-size:30px;text-transform:uppercase}
+h3{font-size:20px}
+p{margin:0}
+.tag{font-family:var(--mono);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent)}
+.lede{font-size:19px;max-width:60ch;color:var(--ink)}
+.muted{color:var(--muted)}
+section{display:grid;gap:18px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+button{font:inherit;font-weight:600;cursor:pointer;border-radius:6px;padding:11px 18px;border:2px solid var(--ink);background:var(--panel);color:var(--ink)}
+button.primary{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+button:hover{transform:translateY(-1px)}
+button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--term-hi);outline-offset:2px}
+.toast{min-height:1.4em;font-weight:600;color:var(--accent)}
+.toast.err{color:var(--gate)}
+
+/* hero */
+.hero{display:grid;gap:18px;border-bottom:3px solid var(--ink);padding-bottom:32px}
+.stamp{display:inline-block;font-family:var(--mono);font-size:12px;border:2px solid var(--ink);padding:3px 8px;transform:rotate(-2deg);width:max-content}
+
+/* moves */
+.moves{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+@media (max-width:720px){.moves{grid-template-columns:minmax(0,1fr)}}
+.move{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.move .n{font-family:var(--display);font-size:40px;color:var(--accent);line-height:1}
+pre.code{margin:0;background:var(--term-bg);color:var(--term-fg);font-family:var(--mono);font-size:13px;padding:12px 14px;border-radius:6px;overflow-x:auto;white-space:pre}
+.codebox{display:grid;gap:6px;min-width:0}
+.codebox button{justify-self:start;padding:6px 12px;font-size:13px;border-width:1px}
+
+/* terminal mock */
+.term{background:var(--term-bg);color:var(--term-fg);font-family:var(--mono);font-size:13px;line-height:1.55;border-radius:10px;padding:18px;overflow-x:auto;white-space:pre}
+.term .hi{color:var(--term-hi)} .term .dim{color:var(--term-dim)} .term .ok{color:#7fd8bf}
+
+/* timeline */
+.progress{display:flex;align-items:center;gap:12px;font-family:var(--mono);font-size:14px}
+.bar{flex:1;height:10px;background:var(--line);border-radius:5px;overflow:hidden;max-width:360px}
+.bar i{display:block;height:100%;background:var(--accent);width:0}
+.timeline{list-style:none;margin:0;padding:0;display:grid}
+.stage{display:grid;grid-template-columns:56px minmax(0,1fr);gap:14px;position:relative;padding-bottom:22px}
+.stage::before{content:"";position:absolute;left:27px;top:52px;bottom:0;width:2px;background:var(--line)}
+.stage:last-child::before{display:none}
+.num{width:56px;height:56px;border:2px solid var(--ink);border-radius:50%;display:grid;place-items:center;font-family:var(--display);font-size:24px;background:var(--panel)}
+.stage.done .num{background:var(--accent);border-color:var(--accent);color:var(--panel)}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:16px;display:grid;gap:8px;min-width:0}
+.head{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center}
+.head h3{margin-right:auto}
+.time{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.gate{font-family:var(--mono);font-size:11px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;background:var(--gate-bg);color:var(--gate);padding:3px 8px;border-radius:4px}
+dl{margin:0;display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 12px;font-size:15px}
+dt{font-weight:600;color:var(--muted);font-size:13px;text-transform:uppercase;letter-spacing:.06em;padding-top:2px}
+dd{margin:0}
+.tick{display:flex;gap:8px;align-items:center;font-size:14px;font-weight:600;cursor:pointer;width:max-content}
+.tick input{width:18px;height:18px;accent-color:var(--accent)}
+
+/* needs */
+.needs{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;list-style:none;margin:0;padding:0}
+.needs li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:12px 14px;display:grid;gap:2px}
+.needs b{font-size:15px}
+.needs span{font-size:14px;color:var(--muted)}
+.needs a{color:var(--accent);font-weight:600}
+.warn{border-left:4px solid var(--gate);background:var(--gate-bg);color:var(--ink);padding:12px 14px;border-radius:4px;font-size:15px}
+
+/* rules */
+.rules{counter-reset:r;list-style:none;margin:0;padding:0;display:grid;gap:10px}
+.rules li{counter-increment:r;display:grid;grid-template-columns:44px minmax(0,1fr);gap:12px;align-items:start;padding:12px 0;border-top:1px solid var(--line)}
+.rules li::before{content:counter(r);font-family:var(--display);font-size:32px;color:var(--accent);line-height:1}
+.rules b{display:block}
+
+/* lessons */
+.lessons{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+@media (max-width:640px){.lessons{grid-template-columns:minmax(0,1fr)}}
+.lesson{background:var(--panel);border:1px solid var(--line);border-top:4px solid var(--accent);border-radius:6px;padding:16px;display:grid;gap:8px;align-content:start;min-width:0}
+.lesson .no{font-family:var(--mono);font-size:12px;color:var(--muted)}
+.ba{display:grid;gap:6px;font-size:14px}
+.ba div{padding:8px 10px;border-radius:4px;background:var(--bg)}
+.ba .bad{text-decoration:line-through;text-decoration-color:var(--gate);color:var(--muted)}
+.math{font-family:var(--mono);font-size:13px;background:var(--bg);padding:10px;border-radius:4px;overflow-x:auto;white-space:pre}
+
+/* faq */
+details{border-top:1px solid var(--line);padding:12px 0}
+summary{cursor:pointer;font-weight:600;font-size:17px}
+details p{margin-top:8px;color:var(--muted)}
+footer{font-size:13px;color:var(--muted);border-top:3px solid var(--ink);padding-top:16px}
+@media (prefers-reduced-motion:no-preference){.bar i{transition:width .3s ease} button{transition:transform .1s}}
+</style>
+
+<div class="wrap">
+
+<header class="hero">
+  <span class="stamp">FIELD MANUAL · ACADEMY EDITION</span>
+  <h1>AI Marketing Agency</h1>
+  <p class="lede">An AI agent in Claude Code that does what a marketing agency does: one offer, one funnel, ads, viral videos, and DM replies. It listens first, coaches you step by step, and asks before anything posts or spends.</p>
+  <div class="row">
+    <button class="primary" id="dlBtn">Download the skill</button>
+    <button id="copyBtn">Copy install steps</button>
+  </div>
+  <p class="toast" id="toast" role="status"></p>
+</header>
+
+<section>
+  <span class="tag">Install</span>
+  <h2>How it works in 3 moves</h2>
+  <div class="moves">
+    <div class="move"><span class="n">1</span><h3>Download</h3><p>Click <b>Download the skill</b>. You get one file named <code>SKILL.md</code> in your Downloads folder.</p></div>
+    <div class="move"><span class="n">2</span><h3>Make its folder</h3><p>Open Terminal. Paste this and press Enter. It makes a folder named <b>Marketing Agency</b> in Documents and moves the file into it.</p>
+      <div class="codebox"><pre class="code" id="c1">mkdir -p ~/Documents/"Marketing Agency" && mv ~/Downloads/SKILL.md ~/Documents/"Marketing Agency"/</pre><button data-copy="c1">Copy</button></div></div>
+    <div class="move"><span class="n">3</span><h3>Start it</h3><p>Open Claude Code in that folder. Then paste the starter prompt below.</p>
+      <div class="codebox"><pre class="code" id="c2">cd ~/Documents/"Marketing Agency"
+claude</pre><button data-copy="c2">Copy</button></div></div>
+  </div>
+</section>
+
+<section>
+  <span class="tag">Starter prompt</span>
+  <h2>Paste this first</h2>
+  <p class="muted">Copy it and paste it into Claude Code the first time. Next time, just type <code>continue my marketing agency</code>.</p>
+  <div class="codebox"><pre class="code" id="c3" style="white-space:pre-wrap">Use the marketing agency skill in SKILL.md in this folder. Be my marketing agency.
+First, listen to my pain points before you build anything.
+Then find the keys and tools I already have, and reuse them.
+Guide me step by step, one thing at a time, in plain words.
+Nothing posts, sends, or spends money without my yes.</pre><button data-copy="c3">Copy prompt</button></div>
+</section>
+
+<section>
+  <span class="tag">For first timers</span>
+  <h2>Your first 30 minutes</h2>
+  <p class="muted">No tech skills needed. Here is what the first visit looks like.</p>
+  <ol class="rules">
+    <li><div><b>Make a folder (2 min).</b>In Finder, make a new folder called <b>Marketing Agency</b>. Documents is a fine place. Or use move 2 above.</div></li>
+    <li><div><b>Put SKILL.md in it (1 min).</b>Drag <code>SKILL.md</code> from Downloads into the new folder.</div></li>
+    <li><div><b>Open Claude Code there (2 min).</b>Terminal: type <code>cd</code> and a space, drag the folder into the window, press Enter, then type <code>claude</code>. VS Code: File &gt; Open Folder, then Terminal &gt; New Terminal, type <code>claude</code>. The Claude Code app: open the folder in it.</div></li>
+    <li><div><b>Paste the starter prompt (1 min).</b>Copy it from the box above. Paste it in and press Enter.</div></li>
+    <li><div><b>Talk about your pain (10 min).</b>It asks what is hard about getting customers. Say it any way you like. It reads it back in your words.</div></li>
+    <li><div><b>Answer 10 quick questions (10 min).</b>One at a time. Type a number or say <b>skip</b>. Your answers pick your funnel track and your plan size.</div></li>
+    <li><div><b>Say yes to your plan (4 min).</b>It shows a short plan made for you. YES starts the setup. NO lets you change it. Type <b>stop</b> anytime. Your place is saved.</div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="tag">What it builds</span>
+  <h2>Two funnel tracks and a video studio</h2>
+  <div class="moves">
+    <div class="move"><span class="n">A</span><h3>Low-ticket checkout</h3><p>For buys under about $500 that people choose alone. Sales page, Stripe checkout with an add-on box, one-click upsells, a smaller offer if they say no, then a thank-you page that unlocks the course.</p></div>
+    <div class="move"><span class="n">B</span><h3>High-ticket call</h3><p>For programs over about $1,000. Application page with the survey on it, a booking page, reminders, and a sales call script.</p></div>
+    <div class="move"><span class="n">V</span><h3>Viral Content Studio</h3><p>Finds the top videos in your niche, learns why they worked, then makes 10 short videos (or 3 on a small plan) in your own words. All saved as drafts.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="tag">What you will see</span>
+  <h2>The agent keeps a checklist</h2>
+  <p class="muted">Every time you come back, it prints where you are. You never have to remember the next step.</p>
+<pre class="term" aria-label="Example of the checklist the agent prints"><span class="dim">╔════════════════════════════════════════════════════╗</span>
+<span class="dim">║</span>  <span class="hi">YOUR MARKETING AGENCY</span>  ·  Acme Fitness Coaching   <span class="dim">║</span>
+<span class="dim">║</span>  Progress  <span class="ok">██████</span><span class="dim">░░░░░░</span>  6/12   Track: CHECKOUT    <span class="dim">║</span>
+<span class="dim">╠════════════════════════════════════════════════════╣</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 0  Start here                                 <span class="dim">║</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 1  Listen first                               <span class="dim">║</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 2  Discovery and keys                         <span class="dim">║</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 3  The offer                    <span class="hi">GATE A ✓</span>      <span class="dim">║</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 4  Dream customer                             <span class="dim">║</span>
+<span class="dim">║</span>  <span class="ok">[x]</span> 5  Messaging                                  <span class="dim">║</span>
+<span class="dim">║</span>  <span class="hi">[&gt;]</span> 6  The funnel                   <span class="hi">GATE B</span>        <span class="dim">║</span>
+<span class="dim">║</span>  [ ] 7  The VSL                      <span class="hi">GATE C</span>        <span class="dim">║</span>
+<span class="dim">║</span>  <span class="dim">[-]</span> 8  Face and voice (no face)                   <span class="dim">║</span>
+<span class="dim">║</span>  [ ] 9  Viral Content Studio         <span class="hi">GATE D</span>        <span class="dim">║</span>
+<span class="dim">║</span>  [ ] 10 Comment-to-DM                              <span class="dim">║</span>
+<span class="dim">║</span>  [ ] 11 Meta ads (paused)            <span class="hi">GATE E, F</span>     <span class="dim">║</span>
+<span class="dim">║</span>  [ ] 12 Measure and sell                           <span class="dim">║</span>
+<span class="dim">╠════════════════════════════════════════════════════╣</span>
+<span class="dim">║</span>  NOW:  Build the add-on box and upsell page        <span class="dim">║</span>
+<span class="dim">║</span>  YOU:  Say &quot;grab the key from my clipboard&quot;        <span class="dim">║</span>
+<span class="dim">╚════════════════════════════════════════════════════╝</span></pre>
+</section>
+
+<section>
+  <span class="tag">The journey</span>
+  <h2>13 stages, top to bottom</h2>
+  <p class="muted">Stage 0 to Stage 12. Tick each one here as you finish it. Your ticks stay in this browser only.</p>
+  <div class="progress"><div class="bar"><i id="barFill"></i></div><span id="barText">0/13</span></div>
+  <ol class="timeline" id="timeline"></ol>
+</section>
+
+<section>
+  <span class="tag">Before you start</span>
+  <h2>What you need</h2>
+  <ul class="needs">
+    <li><b>Claude Code</b><span>The app that runs the agent. Use it in Terminal, VS Code, or the Claude Code app.</span></li>
+    <li><b>A Mac with Google Chrome</b><span>Turn on one setting once: in Chrome, View &gt; Developer &gt; Allow JavaScript from Apple Events. Untick it when you are done for the day.</span></li>
+    <li><b>Stripe</b><span>Takes payments. Built in test mode first (fake money), then real money after you say yes.</span></li>
+    <li><b>Meta Business + ad account</b><span>Your Facebook Page, Instagram, a card on the ad account, and a pixel (made in the funnel stage).</span></li>
+    <li><b>Your website</b><span>It adds pages to the site you have. No site, or one that can't run code (Wix, Squarespace)? It uses free Cloudflare.</span></li>
+    <li><b>Your email tool</b><span>It uses the one you have. No email tool? It sets up Resend (free to start).</span></li>
+    <li><b>Kie.ai</b><span>Makes AI pictures and video clips. About $25 in credits to start.</span></li>
+    <li><b>SortBuddy</b><span>Chrome add-on that sorts any Instagram page by likes and comments. <a href="https://chromewebstore.google.com/detail/sortbuddy-sort-instagram/ngbddkjgiahnljjinndalpljlpoeibip">Add to Chrome</a></span></li>
+    <li><b>Zernio</b><span>Posts your videos, runs DM replies, and builds Meta ads. Only needed when you say "I'm ready to post".</span></li>
+    <li><b>fal.ai</b><span>Only if you want an AI clone. Turns your avatar video into new talking clips. About $25 in credits.</span></li>
+    <li><b>ElevenLabs Creator plan</b><span>Only if you want an AI voice. The Creator plan (or higher) is needed for a pro voice clone.</span></li>
+    <li><b>Optional tools</b><span>ManyChat for DM replies (Zernio can do it too). ZapCap captions, about $0.20 a video (free captions are the default). Cal.com, a free booking calendar, if you have none.</span></li>
+  </ul>
+  <p class="warn"><b>Never paste a key into the chat.</b> Here is the key ritual: on the site, click <b>Copy</b> on your key. Come back and type <code>grab the key from my clipboard</code>. Say YES. The agent saves it in a <code>.env</code> file and never shows it on screen. If you ever paste a key in chat by mistake, make a new key on that site.</p>
+</section>
+
+<section>
+  <span class="tag">Safety</span>
+  <h2>The 6 rules the agent follows</h2>
+  <ol class="rules">
+    <li><div><b>One offer, one funnel.</b>No second product until the first one sells. Focus wins.</div></li>
+    <li><div><b>Nothing goes live without your yes.</b>Posts, emails, DMs, and pages are drafts until you say yes to that exact one.</div></li>
+    <li><div><b>Ads need the LAUNCH phrase.</b>Ads are built paused. Money only moves when you type <code>LAUNCH meta</code>.</div></li>
+    <li><div><b>Only real numbers.</b>No made-up results, reviews, or followers. Proof comes from your real customers.</div></li>
+    <li><div><b>Label AI.</b>Clone and AI videos say "Made with my AI clone" and get the AI setting on every platform.</div></li>
+    <li><div><b>Copy the format, never the video.</b>It studies viral videos to learn why they work, then makes your own. It never reposts someone else's video.</div></li>
+  </ol>
+</section>
+
+<section>
+  <span class="tag">Coach's corner</span>
+  <h2>8 marketing lessons, short</h2>
+  <div class="lessons">
+    <div class="lesson"><span class="no">Lesson 1</span><h3>Curious vs committed hooks</h3><p>A curious hook gets clicks from the wrong people. Add one word that says what you sell.</p>
+      <div class="ba"><div class="bad">"This is how guys are losing belly fat."</div><div>"This is how the guys <b>I coach</b> are losing belly fat."</div></div><p class="muted">Fewer clicks, but way more sign-ups.</p></div>
+    <div class="lesson"><span class="no">Lesson 2</span><h3>Only sell the next step</h3><p>The ad sells the click. The page sells the form. The form sells the call. The call sells the program. Don't ask for everything at once.</p></div>
+    <div class="lesson"><span class="no">Lesson 3</span><h3>Headline = result + feeling</h3><p>Say what they get and how it feels. "Stress less, sleep well" sounds like a mattress. "Get your taxes done and sleep well in April" sounds like an accountant.</p></div>
+    <div class="lesson"><span class="no">Lesson 4</span><h3>12 different ads, not 12 copies</h3><p>Meta rewards different ideas. Each ad uses one different reason to buy, from your customer's own words. Same video with a new hook does not count.</p></div>
+    <div class="lesson"><span class="no">Lesson 5</span><h3>The funnel math chain</h3><p>Every step is a percent. Fix the earliest weak one first.</p>
+<pre class="math">$1,500 ad spend
+→ 500 clicks   ($3 each)
+→ 25 leads     (5% sign up)
+→ 8 calls      (30% book)
+→ 5 show up    (60% show)
+→ 1 to 2 sales    (30% close)
+Double the clicks → everything doubles.</pre></div>
+    <div class="lesson"><span class="no">Lesson 6</span><h3>Kill, hold, scale</h3><p>Look at 30 days, not 1 day. Kill an ad that spent 2× your target cost with no sale. Hold if it's early. If it's working, don't tinker: raise the budget.</p></div>
+    <div class="lesson"><span class="no">Lesson 7</span><h3>Form first, contact last</h3><p>Put the form near the top of the page. Ask easy multiple-choice questions first. Ask for name, email and phone last.</p></div>
+    <div class="lesson"><span class="no">Lesson 8</span><h3>Fix the cause upstream</h3><p>No-shows? Check your reminders. Wrong people booking? Check your ad's first line. Most problems start one step earlier than where you see them.</p></div>
+  </div>
+</section>
+
+<section>
+  <span class="tag">Questions</span>
+  <h2>FAQ</h2>
+  <div>
+    <details><summary>How do I stop, or pick up later?</summary><p>Type <b>stop</b> or press Esc. Doing browser work? Just close Chrome. Your place is saved after every step. Next time, open the same folder and type <code>continue my marketing agency</code>.</p></details>
+    <details><summary>Do I need to know how to code?</summary><p>No. You type in plain English. The agent writes the code, runs it, and tells you exactly what to click when it needs you.</p></details>
+    <details><summary>Will it spend my money by itself?</summary><p>No. Ads are built paused. Nothing spends until you type the exact launch phrase. It never buys anything or enters your card details for you.</p></details>
+    <details><summary>How long does the whole thing take?</summary><p>Most people finish setup through their first funnel in a week of short sessions. Content and ads then run as a weekly loop.</p></details>
+    <details><summary>What does it cost to run?</summary><p>The tools are pay-as-you-go. Pictures cost cents. Avatar video costs a few dollars per clip. Ads start around $30 to $50 a day once you launch.</p></details>
+    <details><summary>Is it OK to download competitors' videos?</summary><p>Only to study them. The agent breaks down why a video worked, then makes your own version with your face, your words and your offer. It never reposts their video.</p></details>
+  </div>
+</section>
+
+<footer>Made for academy members. Your progress ticks are saved in this browser only.</footer>
+</div>
+
+<script>
+const STAGES=[
+ ["Start here","A clean folder and a saved checklist.","Paste the starter prompt. Nothing to install yet.","2 min",""],
+ ["Listen first","Your pains saved in your own words, and a plan made just for you.","Tell it what is hard. Answer 10 quick questions, one at a time.","20 to 30 min","Yes to your plan"],
+ ["Discovery and keys","A list of what you already have, reused. Only missing keys get added.","Say YES to the search. Copy each missing key and type: grab the key from my clipboard.","30 to 60 min",""],
+ ["The offer","One offer: name, promise, price, guarantee, bonuses, and add-ons.","Read it and say go, or ask for changes.","30 min","Gate A: approve offer"],
+ ["Dream customer","30+ reasons people buy or don't buy. Each one is a future ad.","Tell it what customers say on calls. Real words win.","20 min",""],
+ ["Messaging","Headline, 20 hooks, and practice funnel math.","Pick your favorite headline and hooks.","30 min",""],
+ ["The funnel","Track A: sales page, checkout, add-on box, upsells. Or Track B: application page, booking page, reminders.","Log in when it asks. Make your Facebook pixel. Approve a full test.","1 to 3 hrs","Gate B: approve test"],
+ ["The VSL","A short sales video for your page.","Approve the first 30 seconds and the outline. Record it, or approve the AI voice.","1 hr","Gate C: approve opening"],
+ ["Face and voice","Your pick: film yourself, an AI clone of you, or no face. One test video.","Film on your phone, or record a 10 to 30 second avatar video. No face? It skips this.","30 to 60 min","Approve test video"],
+ ["Viral Content Studio","10 short videos (or 3) built from proven viral patterns, saved as drafts.","Name 3 competitors. Click CSV in SortBuddy. Watch the review board.","1 to 2 hrs per batch","Gate D: approve drafts"],
+ ["Comment-to-DM","Comment a keyword, get the gift by DM. Zernio or ManyChat.","Log in to ManyChat, or say go on the Zernio setup. Test from a second account.","30 min","Yes to turn it on"],
+ ["Meta ads (paused)","One campaign with 12 different ads (or 3), all built paused.","Approve the ads and budget. Type LAUNCH meta to turn spend on.","1 hr","Gate E, F: LAUNCH meta"],
+ ["Measure and sell","Weekly numbers, kill/hold/scale calls, and a sales call script.","Check your numbers each week. Tell the agent what buyers said.","30 min / week",""]
+];
+const KEY="ama-guide-ticks";
+let ticks={};
+try{ticks=JSON.parse(localStorage.getItem(KEY)||"{}")||{}}catch(e){ticks={}}
+const tl=document.getElementById("timeline");
+tl.innerHTML=STAGES.map((s,i)=>`<li class="stage" id="st${i}"><div class="num">${i}</div><div class="card">
+<div class="head"><h3>${s[0]}</h3>${s[4]?`<span class="gate">${s[4]}</span>`:""}<span class="time">${s[3]}</span></div>
+<dl><dt>You get</dt><dd>${s[1]}</dd><dt>You do</dt><dd>${s[2]}</dd></dl>
+<label class="tick" for="tk${i}"><input type="checkbox" id="tk${i}" data-i="${i}"> Done</label></div></li>`).join("");
+function paint(){
+  let n=0;
+  STAGES.forEach((_,i)=>{const on=!!ticks[i];n+=on?1:0;document.getElementById("tk"+i).checked=on;document.getElementById("st"+i).classList.toggle("done",on)});
+  document.getElementById("barFill").style.width=(n/STAGES.length*100)+"%";
+  document.getElementById("barText").textContent=n+"/"+STAGES.length;
+}
+tl.addEventListener("change",e=>{const i=e.target.dataset.i;if(i===undefined)return;ticks[i]=e.target.checked;try{localStorage.setItem(KEY,JSON.stringify(ticks))}catch(err){}paint()});
+paint();
+
+const toastEl=document.getElementById("toast");
+function toast(m,err){toastEl.textContent=m;toastEl.classList.toggle("err",!!err);clearTimeout(toast.t);toast.t=setTimeout(()=>{toastEl.textContent=""},6000)}
+function selectText(el){const r=document.createRange();r.selectNodeContents(el);const s=getSelection();s.removeAllRanges();s.addRange(r)}
+function copy(text,el,label){
+  const done=()=>toast(label+" copied.");
+  const fail=()=>{if(el){selectText(el);toast("Text selected. Press Cmd+C to copy.",true)}else toast("Copy didn't work here.",true)};
+  try{navigator.clipboard.writeText(text).then(done,fail)}catch(e){fail()}
+}
+document.querySelectorAll("[data-copy]").forEach(b=>b.addEventListener("click",()=>{const el=document.getElementById(b.dataset.copy);copy(el.textContent,el,"Command")}));
+const INSTALL=document.getElementById("c1").textContent+"\n"+document.getElementById("c2").textContent+"\n\n"+document.getElementById("c3").textContent;
+document.getElementById("copyBtn").addEventListener("click",()=>copy(INSTALL,document.getElementById("c1"),"Install steps"));
+
+document.getElementById("dlBtn").addEventListener("click",async()=>{
+  let text;
+  try{const r=await fetch("SKILL.md");if(!r.ok)throw 0;text=await r.text();if(!text.trim())throw 0}
+  catch(e){toast("Couldn't load the skill file. Ask your coach for SKILL.md, then use Copy install steps.",true);return}
+  try{
+    const dl=await window.claude?.use?.("downloads");
+    if(!dl){toast("Downloads are off in this view. Open the page in your browser and try again.",true);return}
+    await dl.save({filename:"SKILL.md",data:text});
+    toast("Saved SKILL.md. Now do move 2.");
+  }catch(e){
+    if(e&&e.code==="declined")toast("Download cancelled.",true);
+    else if(e&&e.code==="rate_limited")toast("One moment, then click again.",true);
+    else toast("Download didn't work here. Try again in your browser.",true);
+  }
+});
+</script>
